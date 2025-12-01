@@ -1,0 +1,6 @@
+1#Spaghetti#30#A classic Italian meat sauce.
+2#Chicken Noodle Soup#45#Hearty and warming.
+3#Scrambled Eggs#5#Quick breakfast.
+4#Grilled Cheese#10#Just bread and cheese fr
+5#Caesar Salad#15#With a homemade dressing. this is also a test
+6#Chicken Tenders#30#Easy Peasy this is a test

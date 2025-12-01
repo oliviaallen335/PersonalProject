@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecipeApi", "RecipeApi.csproj", "{4D2A7C1D-6C2A-5276-1EBB-43586B3928EF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D2A7C1D-6C2A-5276-1EBB-43586B3928EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D2A7C1D-6C2A-5276-1EBB-43586B3928EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D2A7C1D-6C2A-5276-1EBB-43586B3928EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D2A7C1D-6C2A-5276-1EBB-43586B3928EF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DAD1966A-3FAB-4516-8C90-B973015A8D5A}
+	EndGlobalSection
+EndGlobal

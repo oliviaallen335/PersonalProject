@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    xintegrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+  <link rel="stylesheet" href="./resources/styles/index.css">
+
+  <title>Recipe Book & Meal Planner</title>
+</head>
+
+<body onload="handleOnLoad()">
+
+  
+  <script src="./resources/scripts/api.js"></script>
+  <script src="./resources/scripts/index.js"></script>
+
+  
+  <div class="jumbotron">
+    <h1 class="display-4">🍲Recipe Book and Meal Planner🍲</h1>
+    <p class="lead">Manage recipes and plan weekly meals!</p>
+  </div>
+
+  <div class="container">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <a class="nav-link active" id="recipes-tab" data-toggle="tab" href="#recipes" role="tab"
+          aria-controls="recipes" aria-selected="true">My Recipes</a>
+      </li>
+      <li class="nav-item" role="presentation">
+        <a class="nav-link" id="planner-tab" data-toggle="tab" href="#planner" role="tab" aria-controls="planner"
+          aria-selected="false">Meal Planner</a>
+      </li>
+    </ul>
+
+    <div class="tab-content" id="myTabContent">
+      <div class="tab-pane fade show active" id="recipes" role="tabpanel" aria-labelledby="recipes-tab">
+        <div class="row">
+          <div class="col-md-3">
+            <h3>All Recipes</h3>
+            <div id="recipeListBox">
+            </div>
+          </div>
+
+          <div class="col-md-9">
+            <h3>Recipe Information</h3>
+            <form id="recipeForm" onsubmit="return false;" method="post">
+              <label for="recipeId">Recipe ID:</label>
+              <input type="text" id="recipeId" name="id" readonly><br><br>
+
+              <label for="recipeName">Recipe Name:</label>
+              <input type="text" id="recipeName" name="name" readonly><br><br>
+
+              <label for="recipeCookTime">Cook Time (min):</label>
+              <input type="text" id="recipeCookTime" name="cookTime" readonly><br><br>
+
+              <label for="recipeDescription">Description:</label>
+              <textarea id="recipeDescription" name="description" readonly rows="4"></textarea><br><br>
+            </form>
+
+            <div class="btnRow">
+              <button id="recipeNewButton" class="btn btn-primary" onclick="handleRecipeNewClick()">New</button>
+              <button id="recipeEditButton" class="btn btn-primary" onclick="handleRecipeEditClick()">Edit</button>
+              <button id="recipeDeleteButton" class="btn btn-danger" onclick="handleRecipeDeleteClick()">Delete</button>
+              <span id="recipeSaveButtonSpan"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="planner" role="tabpanel" aria-labelledby="planner-tab">
+        <div class="row">
+          <div class="col-md-5">
+            <h3>Add to Plan</h3>
+            <form id="planForm" onsubmit="return false;" method="post">
+              <label for="planRecipeSelect">Recipe:</label>
+              <select id="planRecipeSelect" name="recipeId">
+                <option value="">Select a recipe...</option>
+              </select><br><br>
+
+              <label for="planDate">Date:</label>
+              <input type="date" id="planDate" name="date"><br><br>
+
+              <label for="planMealType">Meal:</label>
+              <select id="planMealType" name="mealType">
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Dinner">Dinner</option>
+                <option value="Snack">Snack</option>
+              </select><br><br>
+
+              <div class="btnRow">
+                <button class="btn btn-success" onclick="handleAddPlanEntry()">Add to Meal Plan</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="col-md-7">
+            <h3>Your Weekly Plan</h3>
+            <p>--------------------------------------</p>
+            <div id="plannerReportBox"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+  <div class="modal-backdrop" id="customModalBackdrop"></div>
+  <div class="modal-dialog" id="customModalDialog">
+    <div class="modal-header">
+      <h5 class="modal-title" id="customModalTitle">Confirm</h5>
+    </div>
+    <div class="modal-body">
+      <p id="customModalBody">Are you sure?</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="customModalCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="customModalConfirm">Confirm</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    xintegrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    xintegrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+
+</body>
+</html>

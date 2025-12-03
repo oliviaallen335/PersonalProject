@@ -71,38 +71,3 @@ textarea[readonly] {
   margin-bottom: 0;
 }
 
-/*custom modal*/
-.modal-backdrop {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1040;
-}
-
-.modal-dialog {
-  display: none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 1050;
-  background-color: white;
-  border-radius: .3rem;
-  padding: 20px;
-  width: 90%;
-  max-width: 500px;
-}
-
-.modal-header,
-.modal-body,
-.modal-footer {
-  padding: 0.5rem;
-}
-
-.modal-header h5 {
-  margin: 0;
-}

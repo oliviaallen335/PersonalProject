@@ -3,40 +3,10 @@ function handleOnLoad() {
   populatePlannerList();
 }
 
-function showModal(title, body, confirmCallback) {
-  document.getElementById("customModalTitle").innerText = title;
-  document.getElementById("customModalBody").innerText = body;
-
-  const backdrop = document.getElementById("customModalBackdrop");
-  const dialog = document.getElementById("customModalDialog");
-  backdrop.style.display = "block";
-  dialog.style.display = "block";
-
-  const confirmBtn = document.getElementById("customModalConfirm");
-  const cancelBtn = document.getElementById("customModalCancel");
-
-  const newConfirmBtn = confirmBtn.cloneNode(true);
-  confirmBtn.parentNode.replaceChild(newConfirmBtn, confirmBtn);
-
-  newConfirmBtn.addEventListener("click", () => {
-    confirmCallback();
-    hideModal();
-  });
-
-  cancelBtn.onclick = hideModal;
-}
-
-
-function hideModal() {
-  document.getElementById("customModalBackdrop").style.display = "none";
-  document.getElementById("customModalDialog").style.display = "none";
-}
-
 
 function handleRecipeChange() {
   const selectedId = document.getElementById("selectRecipeListBox").value;
-  
-  
+
   for (let i = 0; i < recipeList.length; i++) {
     if (recipeList[i].id == selectedId) {
       currentRecipe = recipeList[i];
@@ -59,7 +29,6 @@ function handleRecipeNewClick() {
   blankRecipeFields();
   makeRecipeFormEditable();
   hideRecipeButtons();
-  
   const buttonHtml = `<button class="btn btn-success" onclick="handleRecipeSaveNew()">Save New</button>
                       <button class="btn btn-warning" onclick="handleRecipeCancel()">Cancel</button>`;
   document.getElementById("recipeSaveButtonSpan").innerHTML = buttonHtml;
@@ -68,14 +37,8 @@ function handleRecipeNewClick() {
 
 //edit click!
 function handleRecipeEditClick() {
-  if (!currentRecipe.id) {
-    showModal("Error", "Please select a recipe to edit first.", () => { });
-    document.getElementById("customModalConfirm").style.display = "none";
-    return;
-  }
   makeRecipeFormEditable();
   hideRecipeButtons();
-  
   const buttonHtml = `<button class="btn btn-success" onclick="handleRecipeSaveEdit(${currentRecipe.id})">Save Edit</button>
                       <button class="btn btn-warning" onclick="handleRecipeCancel()">Cancel</button>`;
   document.getElementById("recipeSaveButtonSpan").innerHTML = buttonHtml;
@@ -84,21 +47,7 @@ function handleRecipeEditClick() {
 
 //delete click!
 function handleRecipeDeleteClick() {
-  if (!currentRecipe.id) {
-    showModal("Error", "Please select a recipe to delete.", () => { });
-    document.getElementById("customModalConfirm").style.display = "none";
-    return;
-  }
-  
-  //just making sure yk
-  showModal(
-    "Delete Recipe?",
-    `Are you sure you want to delete "${currentRecipe.name}"? Cannot be undone.`,
-    () => {
       deleteRecipe(currentRecipe.id); 
-    }
-  );
-  document.getElementById("customModalConfirm").style.display = "inline-block";
 }
 
 //new save click!
@@ -160,11 +109,6 @@ function showRecipeButtons() {
 
 //when user clicks the add meal plan button
 function handleAddPlanEntry() {
-  if (!document.getElementById("planRecipeSelect").value || !document.getElementById("planDate").value) {
-    showModal("Error", "Select a recipe and a date.", () => { });
-    document.getElementById("customModalConfirm").style.display = "none";
-    return;
-  }
   postMealPlanEntry(); 
 }
 
